@@ -1,0 +1,261 @@
+/* Admin panel — overrides the public page's overflow/typography */
+.admin {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem 1rem 6rem;
+  font-size: 15px;
+}
+
+.admin h1,
+.admin h2 {
+  font-family: "Playfair Display", serif;
+  color: var(--maroon);
+  margin-bottom: 0.8rem;
+}
+
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0 1rem;
+  color: var(--maroon);
+}
+
+.admin-top-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.panel,
+.group {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 14px rgba(122, 31, 43, 0.08);
+  border: 0;
+}
+
+.group legend {
+  font: 600 1.1rem "Playfair Display", serif;
+  color: var(--maroon);
+  padding: 0 0.4rem;
+  float: left;
+  width: 100%;
+  margin-bottom: 0.8rem;
+}
+
+.group > *:not(legend) {
+  clear: both;
+}
+
+.login {
+  max-width: 360px;
+  margin: 3rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.row input {
+  flex: 1 1 200px;
+}
+
+.admin input,
+.admin textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px; /* prevents iOS zoom */
+  background: #fff;
+}
+
+.admin input:focus,
+.admin textarea:focus {
+  outline: 2px solid var(--gold);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 0.8rem;
+}
+
+.item {
+  border: 1px dashed #d9c9a5;
+  border-radius: 10px;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.btn-sm {
+  display: inline-block;
+  background: var(--cream);
+  color: var(--maroon);
+  border: 1px solid var(--gold);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font: 500 0.9rem "Poppins", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.btn-sm.primary {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+}
+
+.btn-sm.danger {
+  color: #b00020;
+  border-color: #b00020;
+  background: #fff;
+}
+
+.btn-sm.ghost {
+  background: transparent;
+}
+
+.btn-sm.disabled,
+.btn-sm:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.slot {
+  border-top: 1px solid #eee;
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.slot-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.slot-item {
+  position: relative;
+}
+
+.slot-item img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.slot-item audio {
+  max-width: 100%;
+}
+
+.x {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: #b00020;
+  color: #fff;
+  cursor: pointer;
+}
+
+.inv-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid #eee;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.muted {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.err {
+  color: #b00020;
+  font-size: 0.9rem;
+  margin: 0.4rem 0;
+}
+
+.ok {
+  color: #1b7f3b;
+  font-weight: 500;
+}
+
+.savebar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.state-msg {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  color: var(--maroon);
+}
+
+@media (min-width: 640px) {
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .inv-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
