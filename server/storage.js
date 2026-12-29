@@ -53,7 +53,7 @@ const createFsStorage = () => {
 // Netlify Blobs (persistent storage for Netlify Functions)
 const createBlobStorage = (opts = {}) => {
   // created per call: on Netlify the credentials come from the current request context
-  const store = () => getStore({ name: "invitation", consistency: "strong", ...opts });
+  const store = () => getStore({ name: "invitation", ...opts });
   const toArrayBuffer = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
   return {
     kind: "blobs",
