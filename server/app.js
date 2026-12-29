@@ -7,7 +7,7 @@ import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
 import crypto from "node:crypto";
 import { defaultContent } from "./defaultContent.js";
-import { createStorage, contentType, UPLOAD_DIR } from "./storage.js";
+import { createStorage, contentType } from "./storage.js";
 
 const { ADMIN_USERNAME, ADMIN_PASSWORD, ADMIN_PASSWORD_HASH, JWT_SECRET } = process.env;
 
@@ -278,7 +278,7 @@ app.delete("/api/invitations/:slug/photos/:slot/:id", requireAdmin, ah(async (re
 }));
 
 if (storage.kind === "fs") {
-  app.use("/uploads", express.static(UPLOAD_DIR, { maxAge: "7d", immutable: true, index: false }));
+  app.use("/uploads", express.static(storage.uploadDir, { maxAge: "7d", immutable: true, index: false }));
 } else {
   app.get("/uploads/:file", ah(async (req, res) => {
     const { file } = req.params;

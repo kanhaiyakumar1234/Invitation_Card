@@ -3,22 +3,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getStore } from "@netlify/blobs";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-
-export const UPLOAD_DIR = path.join(HERE, "uploads");
-const INV_DIR = path.join(HERE, "data", "invitations");
-const LEGACY_FILE = path.join(HERE, "data", "photos.json");
-
 const TYPES = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", mp3: "audio/mpeg" };
 export const contentType = (file) => TYPES[path.extname(file).slice(1)] || "application/octet-stream";
 
 // Local disk (development and self-hosting)
 const createFsStorage = () => {
+  const HERE = path.dirname(fileURLToPath(import.meta.url));
+  const UPLOAD_DIR = path.join(HERE, "uploads");
+  const INV_DIR = path.join(HERE, "data", "invitations");
+  const LEGACY_FILE = path.join(HERE, "data", "photos.json");
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
   fs.mkdirSync(INV_DIR, { recursive: true });
   const invFile = (slug) => path.join(INV_DIR, `${slug}.json`);
   return {
     kind: "fs",
+    uploadDir: UPLOAD_DIR,
     async listSlugs() {
       return fs.readdirSync(INV_DIR).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
     },
