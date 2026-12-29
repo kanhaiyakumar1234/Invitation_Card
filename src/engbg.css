@@ -1,0 +1,145 @@
+/* ---------- Engagement page on the Engagement_bckg template ---------- */
+#engagement.eb {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  background: #dfe5d6;
+  overflow: hidden;
+}
+
+.eb-stage {
+  --w: min(100vw, 600px);
+  position: relative;
+  width: var(--w);
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex: none;
+  color: #3f2a14;
+}
+
+.eb-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.eb-top,
+.eb-bottom {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+}
+
+.eb-topw,
+.eb-botw {
+  position: relative;
+  flex: none;
+}
+
+.eb-mid {
+  flex: 1;
+  min-height: calc(var(--w) * 0.2691);
+  background: url("/image/engbg/mid.webp") center / 100% 100% no-repeat;
+}
+
+/* hanging vines sway from their top end */
+.eb-strand {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  animation: eb-sway var(--dur) ease-in-out var(--dl) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes eb-sway {
+  from { transform: rotate(calc(var(--amp) * -1)); }
+  to { transform: rotate(var(--amp)); }
+}
+
+/* lanterns swing left and right on their chains; tapping rings them (keyframes in cover.css) */
+.eb-lantern {
+  position: absolute;
+  height: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 2;
+  animation: bell-swing var(--dur) ease-in-out var(--dl) infinite alternate;
+  will-change: transform;
+}
+
+.eb-lantern.hit {
+  animation: bell-ring 1.5s ease-out;
+}
+
+.eb-lglow {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle, rgba(255, 214, 140, 0.6) 0, rgba(255, 224, 170, 0.25) 45%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: eb-flicker var(--dur) ease-in-out var(--dl) infinite alternate;
+}
+
+@keyframes eb-flicker {
+  from { opacity: 0.45; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+/* rings turn around their vertical axis */
+.eb-rings {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  animation: eb-spin 9s linear infinite;
+  will-change: transform;
+}
+
+@keyframes eb-spin {
+  from { transform: perspective(var(--w)) rotateY(0deg); }
+  to { transform: perspective(var(--w)) rotateY(360deg); }
+}
+
+.eb-rglow {
+  position: absolute;
+  aspect-ratio: 1.6;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgba(255, 220, 140, 0.55) 0, rgba(255, 230, 170, 0.2) 45%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: eb-flicker 3.2s ease-in-out infinite alternate;
+}
+
+.eb-content {
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--w) * 0.44) calc(var(--w) * 0.17) calc(var(--w) * 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#engagement .eg-title {
+  color: #7a1f2b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-strand,
+  .eb-lantern,
+  .eb-lglow,
+  .eb-rings,
+  .eb-rglow {
+    animation: none;
+  }
+}

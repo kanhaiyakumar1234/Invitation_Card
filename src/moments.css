@@ -1,0 +1,141 @@
+/* ---------- Our Moments page on the Our_moments_template ---------- */
+#gallery.om {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  background: #f1e3cf;
+  overflow: hidden;
+}
+
+.om-stage {
+  --w: min(100vw, 600px);
+  --sw: var(--w);
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 446 / 792;
+  flex: none;
+  overflow: hidden;
+  color: #5a1220;
+  line-height: 1;
+}
+
+.om-plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* warm light breathing around the card */
+.om-halo {
+  position: absolute;
+  left: 11%;
+  top: 26.5%;
+  width: 78%;
+  height: 62%;
+  pointer-events: none;
+  box-shadow: 0 0 calc(var(--sw) * 0.08) calc(var(--sw) * 0.012) rgba(255, 150, 40, 0.65);
+  animation: om-halo 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes om-halo {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+/* roses open and close slowly */
+.om-rose {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 52%;
+  animation: om-bloom var(--dur, 5s) ease-in-out var(--dl, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes om-bloom {
+  0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1) saturate(1); }
+  40% { transform: scale(1.09) rotate(var(--rot, 2deg)); filter: brightness(1.14) saturate(1.15); }
+  70% { transform: scale(1.04) rotate(calc(var(--rot, 2deg) * -0.5)); filter: brightness(1.05) saturate(1.05); }
+}
+
+/* fairy lights twinkle */
+.om-lt {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 244, 205, 0.95) 0, rgba(255, 205, 110, 0.5) 28%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: om-twinkle var(--dur, 2s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+
+@keyframes om-twinkle {
+  from { opacity: 0.15; transform: translate(-50%, -50%) scale(0.6); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+}
+
+/* the card in the middle of the template holds the heading and the photo carousel */
+.om-paper {
+  position: absolute;
+  left: 0;
+  top: calc(var(--sw) * 0.37);
+  width: 100%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.om-paper .eg-title {
+  font-size: calc(var(--sw) * 0.068);
+  margin-bottom: calc(var(--sw) * 0.026);
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.om-paper .eg-car {
+  --w: var(--sw);
+  width: 100%;
+  margin-bottom: calc(var(--sw) * 0.02);
+}
+
+.om-paper .eg-nav {
+  margin-top: 0;
+}
+
+.om-paper .eg-btn {
+  width: calc(var(--sw) * 0.075);
+  height: calc(var(--sw) * 0.075);
+  font-size: calc(var(--sw) * 0.055);
+}
+
+.om-paper .eg-dots {
+  gap: calc(var(--sw) * 0.012);
+}
+
+.om-paper .eg-dot {
+  width: calc(var(--sw) * 0.017);
+  height: calc(var(--sw) * 0.017);
+}
+
+.om-paper .eg-dot.on {
+  width: calc(var(--sw) * 0.045);
+}
+
+.eg-count {
+  min-width: calc(var(--sw) * 0.16);
+  text-align: center;
+  font-size: calc(var(--sw) * 0.03);
+  letter-spacing: 0.14em;
+  color: #7a1f2b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .om-halo,
+  .om-rose,
+  .om-lt {
+    animation: none;
+  }
+}

@@ -1,0 +1,304 @@
+/* ---------- Engagement page on the lotus-arch template ---------- */
+#family.eg {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  background: #efe3cf;
+  overflow: hidden;
+}
+
+.eg-stage {
+  --w: min(100vw, 600px);
+  position: relative;
+  width: var(--w);
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex: none;
+  color: #5a1220;
+}
+
+.eg-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.eg-top,
+.eg-bottom {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+}
+
+.eg-topw,
+.eg-botw {
+  position: relative;
+  flex: none;
+}
+
+/* bells: swing on their chains and ring when tapped (cover.css provides the keyframes) */
+.eg-bell {
+  z-index: 4;
+}
+
+/* lotus: petals open and close slowly, with a soft pink light behind */
+.eg-lotus {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 92%;
+  animation: eg-bloom var(--dur, 5s) ease-in-out var(--dl, 0s) infinite;
+  will-change: transform;
+}
+
+.eg-glow {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 170, 205, 0.75) 0, rgba(255, 190, 215, 0.35) 40%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: eg-glow var(--dur, 5s) ease-in-out var(--dl, 0s) infinite;
+}
+
+@keyframes eg-bloom {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.08, 1.11) rotate(var(--rot, 2deg)); }
+  65% { transform: scale(1.04, 1.05) rotate(calc(var(--rot, 2deg) * -0.6)); }
+}
+
+@keyframes eg-glow {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  35% { opacity: 1; transform: scale(1.2); }
+  65% { opacity: 0.6; transform: scale(1); }
+}
+
+.eg-mid {
+  flex: 1;
+  min-height: 0;
+  background: url("/image/engagement/mid.webp") center / 100% 100% no-repeat;
+}
+
+.eg-content {
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--w) * 0.22) calc(var(--w) * 0.17) calc(var(--w) * 0.38);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eg-title {
+  font-size: calc(var(--w) * 0.09);
+  line-height: 1.1;
+  color: #7a1f2b;
+}
+
+.eg-orn {
+  color: #b98a2a;
+  letter-spacing: 0.4em;
+  font-size: calc(var(--w) * 0.036);
+  margin: calc(var(--w) * 0.01) 0 calc(var(--w) * 0.02);
+}
+
+.eg-when {
+  font-size: calc(var(--w) * 0.032);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a5a14;
+  margin-bottom: calc(var(--w) * 0.015);
+}
+
+.eg-text {
+  font-size: calc(var(--w) * 0.036);
+  line-height: 1.5;
+  color: #5a1220;
+  margin-bottom: 0;
+}
+
+/* Families: caption changes with the active card */
+.fm-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fm-in 0.6s ease both;
+}
+
+.fm-name {
+  font-size: calc(var(--w) * 0.05);
+  font-weight: 600;
+}
+
+.fm-head {
+  margin-bottom: calc(var(--w) * 0.02);
+}
+
+.fm-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: calc(var(--w) * 0.08);
+}
+
+.fm-block:last-child {
+  margin-bottom: 0;
+}
+
+.fm-role {
+  font-size: calc(var(--w) * 0.075);
+}
+
+@keyframes fm-in {
+  from { opacity: 0; transform: translateY(calc(var(--w) * 0.03)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- animated card carousel ---- */
+.eg-car {
+  width: calc(100% + var(--w) * 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: calc(var(--w) * 0.05);
+}
+
+.eg-stage3d {
+  position: relative;
+  width: 100%;
+  height: calc(var(--w) * 1.14);
+  perspective: calc(var(--w) * 1.6);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.eg-card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(var(--w) * 0.78);
+  height: calc(var(--w) * 1.1);
+  margin: 0 0 0 calc(var(--w) * -0.39);
+  border-radius: calc(var(--w) * 0.035);
+  border: 2px solid #c9a24b;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7), 0 12px 26px rgba(90, 18, 32, 0.35);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.6s ease;
+  will-change: transform;
+}
+
+.eg-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.eg-card.on {
+  cursor: default;
+  animation: eg-float 4.2s ease-in-out infinite;
+}
+
+.eg-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--w) * 0.02);
+  background: radial-gradient(circle at 50% 35%, #fff3dc, #f3d9b0 70%, #e6c283);
+  color: #7a1f2b;
+}
+
+.eg-ph span {
+  font-size: calc(var(--w) * 0.16);
+  line-height: 1;
+}
+
+.eg-ph small {
+  font-size: calc(var(--w) * 0.03);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.eg-card.on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%);
+  transform: translateX(-130%);
+  animation: eg-shine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes eg-float {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: calc(var(--w) * -0.012); }
+}
+
+@keyframes eg-shine {
+  0%, 55% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+.eg-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--w) * 0.035);
+  margin-top: calc(var(--w) * 0.02);
+}
+
+.eg-btn {
+  width: calc(var(--w) * 0.095);
+  height: calc(var(--w) * 0.095);
+  border-radius: 50%;
+  border: 1.5px solid #c9a24b;
+  background: linear-gradient(180deg, #8a2535, #6a1424);
+  color: #f6d57a;
+  font-size: calc(var(--w) * 0.07);
+  line-height: 1;
+  padding: 0 0 0.1em;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(90, 18, 32, 0.35);
+  transition: transform 0.2s;
+}
+
+.eg-btn:active {
+  transform: scale(0.9);
+}
+
+.eg-dots {
+  display: flex;
+  gap: calc(var(--w) * 0.015);
+}
+
+.eg-dot {
+  width: calc(var(--w) * 0.02);
+  height: calc(var(--w) * 0.02);
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(122, 31, 43, 0.3);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.eg-dot.on {
+  width: calc(var(--w) * 0.055);
+  background: #7a1f2b;
+}
