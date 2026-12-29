@@ -3,11 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getStore } from "@netlify/blobs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-export const UPLOAD_DIR = path.join(__dirname, "uploads");
-const INV_DIR = path.join(__dirname, "data", "invitations");
-const LEGACY_FILE = path.join(__dirname, "data", "photos.json");
+export const UPLOAD_DIR = path.join(HERE, "uploads");
+const INV_DIR = path.join(HERE, "data", "invitations");
+const LEGACY_FILE = path.join(HERE, "data", "photos.json");
 
 const TYPES = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", mp3: "audio/mpeg" };
 export const contentType = (file) => TYPES[path.extname(file).slice(1)] || "application/octet-stream";
