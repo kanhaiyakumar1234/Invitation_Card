@@ -136,7 +136,7 @@ export default function Invitation({ slug }) {
               {wedding.groom.name} &amp; {wedding.bride.name}
             </p>
             <p>Thank you for being a part of our special day ♥</p>
-            <p className="footer-credit">Edited by :- Kanhaiya Kumar</p>
+            <p className="footer-credit">Developed by :- Kanhaiya Kumar</p>
           </footer>
         </main>
       )}
