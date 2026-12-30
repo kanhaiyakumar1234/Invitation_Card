@@ -172,11 +172,11 @@ export default function Editor({ slug, onBack }) {
       </Group>
 
       <div className="savebar">
-        {error && <span className="err">{error}</span>}
-        {status && <span className="ok">{status}</span>}
         <button className="btn-sm primary" onClick={save}>
           Save changes
         </button>
+        {error && <span className="err">{error}</span>}
+        {status && <span className="ok">{status}</span>}
       </div>
     </div>
   );
